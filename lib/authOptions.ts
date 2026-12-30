@@ -18,9 +18,6 @@ export const authOptions: AuthOptions = {
     ],
     callbacks: {
         async signIn({ user, account }) {
-            // Log account and user info for debugging
-            console.log('SignIn Callback:', { user, account });
-
             // Proceed only if the provider is Google
             if (account?.provider === "google") {
                 await connect(); // Connect to database
@@ -40,9 +37,6 @@ export const authOptions: AuthOptions = {
 
                         // Save new user to the database
                         await newUser.save();
-                        console.log("New user created:", newUser);
-                    } else {
-                        console.log("Existing user signed in:", existingUser);
                     }
 
                     // Return true to allow sign-in

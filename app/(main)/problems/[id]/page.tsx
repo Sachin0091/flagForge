@@ -1,12 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import Loading from "@/components/loading";
 import { Questions } from "@/interfaces";
 import { useSession } from "next-auth/react";
 import AuthError from "@/components/authError";
 import { initialQuestion } from "@/utlis/data";
 
-const Page = ({ params }: any) => {
+const Page = () => {
+  const params = useParams<{ id: string }>();
   const [loading, setLoading] = useState<boolean>(true);
   const { status: sessionStatus } = useSession();
   const [problems, setProblems] = useState<Questions>(initialQuestion);
@@ -97,7 +99,7 @@ const Page = ({ params }: any) => {
                 Given Resources
               </p>
               <p className="font-bold text-sm sm:text-md text-rose-500">
-                <a href={problems.link} target="_blank">
+                <a href={problems.link} target="_blank" rel="noopener noreferrer">
                   {problems.link}
                 </a>
               </p>

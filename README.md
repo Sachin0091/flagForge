@@ -30,6 +30,10 @@ Flag Forge is a simple Capture The Flag (CTF) platform designed to host, manage,
 3. Submit flags to earn points.
 4. Track progress on the leaderboard.
 
+### Admin
+
+Only admins can upload challenges, at `/roles/developers/admins/uploads`. After signing in once, set `role` to `"Admin"` on your record in the `users` collection.
+
 ---
 
 ## Contributors

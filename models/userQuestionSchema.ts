@@ -23,7 +23,10 @@ const userQuestionSchema = new Schema<UserQuestion>(
     { timestamps: true }
 );
 
+// One solve per user and question.
+userQuestionSchema.index({ userId: 1, questionId: 1 }, { unique: true });
+
 const UserQuestionModel =
-    mongoose.models.Question || model("UserQuestion", userQuestionSchema);
+    mongoose.models.UserQuestion || model("UserQuestion", userQuestionSchema);
 
 export default UserQuestionModel;
